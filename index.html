@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .wa-out {
+      background: color-mix(in srgb, var(--success) 16%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--success) 34%, var(--card-border));
+    }
+    .wa-in {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+    }
+    .trap-ring {
+      box-shadow: 0 0 0 2px var(--error);
+      border-radius: 4px;
+      padding: 0 3px;
+      background: color-mix(in srgb, var(--error) 16%, transparent);
+      font-weight: 700;
+    }
+    @keyframes pulseBar {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1.15); }
+    }
+    .playing .wave-bar {
+      animation: pulseBar 0.55s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-1.5 space-y-2 min-w-0">
+    <!-- Single Compact Control Row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)] text-xs">
+      <div class="flex items-center gap-1.5 font-semibold min-w-0 truncate">
+        <span>🎬</span>
+        <span class="truncate">PPT Stage 1 Hook · Tuen Mun V city Fail</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="playBtn" type="button" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] bg-[var(--card)] hover:opacity-90 font-medium flex items-center gap-1 text-xs cursor-pointer">
+          <span id="playIcon">▶</span>
+          <span id="playLabel">Voice Note</span>
+        </button>
+        <button id="revealBtn" type="button" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-semibold text-xs cursor-pointer">
+          Reveal Answer
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive 2-Column PPT Layout -->
+    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-stretch min-w-0">
+      <!-- Left: Mocked-up WhatsApp Chat (Jason's Phone) -->
+      <div class="sm:col-span-7 rounded-xl border border-[var(--card-border)] bg-[var(--content)] overflow-hidden flex flex-col justify-between">
+        <!-- WhatsApp Header -->
+        <div class="px-3 py-1.5 bg-[var(--card)] border-b border-[var(--card-border)] flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-6 h-6 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] flex items-center justify-center font-bold text-xs shrink-0">C</div>
+            <div class="truncate">
+              <span class="font-bold">Chloe (S4A)</span>
+              <span class="text-[var(--success)] ml-1.5">● online</span>
+            </div>
+          </div>
+          <span class="text-[var(--muted-foreground)] shrink-0">Jason's Phone 📱</span>
+        </div>
+
+        <!-- Chat Stream -->
+        <div class="p-2.5 space-y-1.5 text-xs">
+          <!-- Date Pill 1 -->
+          <div class="flex justify-center">
+            <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)] font-medium text-xs">10 May</span>
+          </div>
+
+          <!-- Chloe Voice Note (Incoming Left) -->
+          <div class="flex justify-start">
+            <div class="wa-in rounded-lg rounded-tl-none px-2.5 py-1.5 max-w-[92%] space-y-1">
+              <div id="voiceWave" class="flex items-center gap-2">
+                <button id="inlinePlay" type="button" class="w-5 h-5 rounded-full bg-[var(--success)] text-[var(--primary-foreground)] flex items-center justify-center text-xs font-bold shrink-0 cursor-pointer" title="Play Chloe's Voice Message">▶</button>
+                <div class="flex items-center gap-0.5 h-3">
+                  <span class="wave-bar w-0.5 h-2 bg-[var(--primary)] inline-block"></span>
+                  <span class="wave-bar w-0.5 h-3 bg-[var(--primary)] inline-block" style="animation-delay:0.1s"></span>
+                  <span class="wave-bar w-0.5 h-1.5 bg-[var(--primary)] inline-block" style="animation-delay:0.2s"></span>
+                  <span class="wave-bar w-0.5 h-3 bg-[var(--primary)] inline-block" style="animation-delay:0.15s"></span>
+                  <span class="wave-bar w-0.5 h-2.5 bg-[var(--primary)] inline-block" style="animation-delay:0.05s"></span>
+                  <span class="wave-bar w-0.5 h-1.5 bg-[var(--primary)] inline-block" style="animation-delay:0.25s"></span>
+                  <span class="wave-bar w-0.5 h-3 bg-[var(--primary)] inline-block" style="animation-delay:0.1s"></span>
+                  <span class="wave-bar w-0.5 h-2 bg-[var(--primary)] inline-block" style="animation-delay:0.2s"></span>
+                </div>
+                <span class="text-[var(--muted-foreground)] font-mono">0:05</span>
+                <span class="text-[var(--muted-foreground)] ml-auto">5:18 PM</span>
+              </div>
+              <div class="text-[var(--foreground)] leading-snug">
+                🗣️ <span class="italic">"Let's watch the movie at <b>V city</b> at <span id="cluePlanTime">quarter to two</span> on <span id="cluePlanDate">30th May</span>!"</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jason Reply (Outgoing Right) -->
+          <div class="flex justify-end">
+            <div class="wa-out rounded-lg rounded-tr-none px-2.5 py-1 max-w-[80%] flex items-center gap-2">
+              <span>Deal!! I'll buy popcorn &amp; bubble tea for us 🍿🧋</span>
+              <span class="text-[var(--muted-foreground)] shrink-0">5:19 PM ✓✓</span>
+            </div>
+          </div>
+
+          <!-- Date Pill 2 -->
+          <div class="flex justify-center pt-0.5">
+            <span id="clueArrDate" class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--foreground)] font-semibold text-xs">Today · 13 May</span>
+          </div>
+
+          <!-- Jason Meme Photo + Angry Text (Outgoing Right) -->
+          <div class="flex justify-end">
+            <div class="wa-out rounded-lg rounded-tr-none p-1.5 max-w-[88%] space-y-1">
+              <div class="relative rounded-md overflow-hidden border border-[var(--card-border)]">
+                <img
+                  src="data:image/webp;base64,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"
+                  alt="Jason standing alone outside V city cinema at 2:15 holding two popcorns and two bubble teas"
+                  class="w-full h-24 sm:h-28 object-cover object-top block"
+                />
+                <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[var(--card)] text-[var(--foreground)] border border-[var(--card-border)] font-semibold text-xs opacity-95">
+                  📍 V city Cinema, Tuen Mun
+                </span>
+              </div>
+              <div class="flex items-end justify-between gap-2">
+                <span>Bro WHERE ARE U?? 😤 It's <span id="clueArrTime">2:15 pm</span> already!!</span>
+                <span class="text-[var(--muted-foreground)] shrink-0">2:15 PM ✓✓</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chloe Shocked Reply (Incoming Left) -->
+          <div class="flex justify-start">
+            <div class="wa-in rounded-lg rounded-tl-none px-2.5 py-1 max-w-[90%] flex items-end justify-between gap-2">
+              <span>WHAT?! Why are u at V city TODAY?! 😱💀 Listen to my voice msg again!!</span>
+              <span class="text-[var(--muted-foreground)] shrink-0">2:16 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Classroom PPT Question & Answer Reveal Panel -->
+      <div class="sm:col-span-5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-3 flex flex-col justify-between gap-2">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold text-xs">
+            🕵️‍♂️ Class Detective Hook (1.5 mins)
+          </div>
+          <h2 class="text-base sm:text-lg font-extrabold leading-tight">
+            Who waited alone at V city, and why?
+          </h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Look closely at Chloe's voice note vs. Jason's arrival. Spot <b>TWO listening traps</b>!
+          </p>
+        </div>
+
+        <!-- Question Clues Mode (Default) -->
+        <div id="questionBox" class="space-y-2 pt-1 border-t border-[var(--card-border)] text-xs">
+          <div class="p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="font-bold">1️⃣ Who is standing alone?</div>
+            <div class="text-[var(--muted-foreground)]">Check who bought 2 popcorns &amp; 2 bubble teas!</div>
+          </div>
+          <div class="p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="font-bold">2️⃣ Why did they miss each other?</div>
+            <div class="text-[var(--muted-foreground)]">Compare the <b>Date</b> (30th vs 13th) &amp; the <b>Time</b> ("quarter to two" vs 2:15)!</div>
+          </div>
+        </div>
+
+        <!-- Revealed Answer Mode (Hidden initially) -->
+        <div id="answerBox" class="hidden space-y-1.5 pt-1 border-t border-[var(--card-border)] text-xs">
+          <div class="font-bold text-[var(--success)]">
+            ✅ Answer: JASON waited alone at V city!
+          </div>
+          <div class="p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-0.5">
+            <div class="font-bold text-[var(--error)]">Trap 1: -TY vs -TEEN (17 days early!)</div>
+            <div>Chloe said <b>30th May</b> (<i>THIR-tieth</i>), Jason heard <b>13th May</b> (<i>thir-TEENTH</i>).</div>
+          </div>
+          <div class="p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-0.5">
+            <div class="font-bold text-[var(--warning)]">Trap 2: "Quarter TO" (30 mins late!)</div>
+            <div><b>"Quarter to two"</b> = <b>1:45 p.m.</b>, NOT <b>2:15 p.m.</b> (<i>quarter past two</i>)!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const revealBtn = document.getElementById('revealBtn');
+    const questionBox = document.getElementById('questionBox');
+    const answerBox = document.getElementById('answerBox');
+    const clueIds = ['cluePlanTime', 'cluePlanDate', 'clueArrDate', 'clueArrTime'];
+    let revealed = false;
+
+    revealBtn.addEventListener('click', () => {
+      revealed = !revealed;
+      questionBox.classList.toggle('hidden', revealed);
+      answerBox.classList.toggle('hidden', !revealed);
+      revealBtn.textContent = revealed ? 'Hide Answer' : 'Reveal Answer';
+      clueIds.forEach(id => {
+        document.getElementById(id).classList.toggle('trap-ring', revealed);
+      });
+    });
+
+    const playBtn = document.getElementById('playBtn');
+    const inlinePlay = document.getElementById('inlinePlay');
+    const voiceWave = document.getElementById('voiceWave');
+    const playLabel = document.getElementById('playLabel');
+    const playIcon = document.getElementById('playIcon');
+
+    function playVoiceNote() {
+      voiceWave.classList.add('playing');
+      playLabel.textContent = 'Playing...';
+      playIcon.textContent = '🔊';
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(
+          "Let's watch the movie at V city at quarter to two on the thirtieth of May!"
+        );
+        u.lang = 'en-GB';
+        u.rate = 0.96;
+        u.onend = () => {
+          voiceWave.classList.remove('playing');
+          playLabel.textContent = 'Voice Note';
+          playIcon.textContent = '▶';
+        };
+        u.onerror = u.onend;
+        window.speechSynthesis.speak(u);
+      } else {
+        setTimeout(() => {
+          voiceWave.classList.remove('playing');
+          playLabel.textContent = 'Voice Note';
+          playIcon.textContent = '▶';
+        }, 2500);
+      }
+    }
+
+    playBtn.addEventListener('click', playVoiceNote);
+    inlinePlay.addEventListener('click', playVoiceNote);
+  </script>
+</body>
+</html>
